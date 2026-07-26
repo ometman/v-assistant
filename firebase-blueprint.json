@@ -1,0 +1,113 @@
+{
+  "entities": {
+    "AcademyUserProgress": {
+      "title": "AcademyUserProgress",
+      "description": "User progress details for a course",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "progress": { "type": "number" },
+        "enrolledDate": { "type": "string" },
+        "completedModules": { "type": "array", "items": { "type": "number" } },
+        "lastAccessed": { "type": "string" }
+      },
+      "required": ["userId", "courseId", "progress"]
+    },
+    "AcademyQuizScore": {
+      "title": "AcademyQuizScore",
+      "description": "User quiz score for a module",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "moduleId": { "type": "number" },
+        "score": { "type": "number" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["userId", "courseId", "moduleId", "score"]
+    },
+    "AcademyBadge": {
+      "title": "AcademyBadge",
+      "description": "Badge earned by a user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "badgeId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "icon": { "type": "string" },
+        "earnedDate": { "type": "string" }
+      },
+      "required": ["userId", "badgeId", "title"]
+    },
+    "AcademyStudySession": {
+      "title": "AcademyStudySession",
+      "description": "Logged study duration minutes for a day",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string" },
+        "minutes": { "type": "number" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["userId", "date", "minutes"]
+    },
+    "AcademyNote": {
+      "title": "AcademyNote",
+      "description": "Private user notes for a module",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "moduleIndex": { "type": "number" },
+        "content": { "type": "string" },
+        "lastUpdated": { "type": "string" }
+      },
+      "required": ["userId", "courseId", "moduleIndex", "content"]
+    },
+    "AcademyForumPost": {
+      "title": "AcademyForumPost",
+      "description": "Community discussion post",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "courseId": { "type": "string" },
+        "moduleIndex": { "type": "number" },
+        "userId": { "type": "string" },
+        "author": { "type": "string" },
+        "content": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "likes": { "type": "number" },
+        "replies": { "type": "array" }
+      },
+      "required": ["courseId", "moduleIndex", "userId", "author", "content"]
+    }
+  },
+  "firestore": {
+    "/academy_userProgress/{progressId}": {
+      "schema": { "$ref": "#/entities/AcademyUserProgress" },
+      "description": "User progress per course"
+    },
+    "/academy_quizScores/{scoreId}": {
+      "schema": { "$ref": "#/entities/AcademyQuizScore" },
+      "description": "Quiz scores"
+    },
+    "/academy_badges/{badgeId}": {
+      "schema": { "$ref": "#/entities/AcademyBadge" },
+      "description": "Earned badges"
+    },
+    "/academy_studySessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/AcademyStudySession" },
+      "description": "Study duration records"
+    },
+    "/academy_notes/{noteId}": {
+      "schema": { "$ref": "#/entities/AcademyNote" },
+      "description": "Private student notes"
+    },
+    "/academy_forumPosts/{postId}": {
+      "schema": { "$ref": "#/entities/AcademyForumPost" },
+      "description": "Discussion forum posts"
+    }
+  }
+}

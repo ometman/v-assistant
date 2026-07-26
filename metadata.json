@@ -1,0 +1,8 @@
+{
+  "name": "My New Chapel AI",
+  "description": "An AI-powered conversation hub and administration platform for modern chapels, featuring WhatsApp webhook integration, visitor logs, and prayer coordination.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
