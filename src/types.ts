@@ -17,6 +17,7 @@ export interface Course {
   level: 'Beginner' | 'Intermediate' | 'Advanced';
   icon: string;
   color: string;
+  comingSoon?: boolean;
 }
 
 export interface UserProgress {

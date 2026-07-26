@@ -166,7 +166,8 @@ export const courses: Course[] = [
     duration: '1 week FT / 2 weeks PT',
     level: 'Intermediate',
     icon: 'Calendar',
-    color: 'bg-green-50 text-green-700 ring-green-200'
+    color: 'bg-green-50 text-green-700 ring-green-200',
+    comingSoon: true
   },
   {
     id: '3',
@@ -192,7 +193,8 @@ export const courses: Course[] = [
     duration: '1 week FT / 2 weeks PT',
     level: 'Intermediate',
     icon: 'MessageSquare',
-    color: 'bg-purple-50 text-purple-700 ring-purple-200'
+    color: 'bg-purple-50 text-purple-700 ring-purple-200',
+    comingSoon: true
   },
   {
     id: '4',
@@ -217,7 +219,8 @@ export const courses: Course[] = [
     duration: '1 week FT / 2 weeks PT',
     level: 'Beginner',
     icon: 'Target',
-    color: 'bg-teal-50 text-teal-700 ring-teal-200'
+    color: 'bg-teal-50 text-teal-700 ring-teal-200',
+    comingSoon: true
   },
   {
     id: '5',
@@ -266,6 +269,7 @@ export const courses: Course[] = [
     duration: '1 week FT / 2 weeks PT',
     level: 'Beginner',
     icon: 'Users',
-    color: 'bg-pink-50 text-pink-700 ring-pink-200'
+    color: 'bg-pink-50 text-pink-700 ring-pink-200',
+    comingSoon: true
   }
 ];

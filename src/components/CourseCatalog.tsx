@@ -57,16 +57,23 @@ export default function CourseCatalog({ onStartLesson }: { onStartLesson?: (cour
           {filteredCourses.map(course => (
             <div 
               key={course.id} 
-              className="group flex flex-col bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md transition-all overflow-hidden"
+              className={`group flex flex-col bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md transition-all overflow-hidden ${course.comingSoon ? 'opacity-80' : ''}`}
             >
               <div className="p-6 flex-1 flex flex-col">
                 <div className="flex justify-between items-start mb-4">
                   <div className={`p-3 rounded-xl ring-1 ${course.color}`}>
                     {iconMap[course.icon]}
                   </div>
-                  <span className="inline-flex items-center rounded-full bg-gray-50 dark:bg-gray-700 px-2 py-1 text-xs font-medium text-gray-600 dark:text-gray-300 ring-1 ring-inset ring-gray-500/10 dark:ring-gray-400/20">
-                    {course.level}
-                  </span>
+                  <div className="flex gap-1.5 flex-wrap justify-end">
+                    <span className="inline-flex items-center rounded-full bg-gray-50 dark:bg-gray-700 px-2 py-1 text-xs font-medium text-gray-600 dark:text-gray-300 ring-1 ring-inset ring-gray-500/10 dark:ring-gray-400/20">
+                      {course.level}
+                    </span>
+                    {course.comingSoon && (
+                      <span className="inline-flex items-center rounded-full bg-amber-50 dark:bg-amber-950/40 px-2.5 py-1 text-xs font-semibold text-amber-700 dark:text-amber-400 ring-1 ring-inset ring-amber-700/15 dark:ring-amber-400/20">
+                        Coming Soon
+                      </span>
+                    )}
+                  </div>
                 </div>
                 
                 <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 leading-tight">
@@ -88,13 +95,22 @@ export default function CourseCatalog({ onStartLesson }: { onStartLesson?: (cour
                 </div>
               </div>
               <div className="bg-gray-50 dark:bg-gray-800/50 px-6 py-4">
-                <button 
-                  onClick={() => setSelectedCourse(course)}
-                  className="w-full flex justify-between items-center text-sm font-semibold text-blue-600 dark:text-blue-400 group-hover:text-blue-700 dark:group-hover:text-blue-300"
-                >
-                  <span>View Details</span>
-                  <ChevronRight className="h-4 w-4 transform group-hover:translate-x-1 transition-transform" />
-                </button>
+                {course.comingSoon ? (
+                  <button 
+                    disabled
+                    className="w-full flex justify-center items-center text-sm font-bold text-gray-400 dark:text-gray-500 cursor-not-allowed py-0.5"
+                  >
+                    <span>Coming Soon</span>
+                  </button>
+                ) : (
+                  <button 
+                    onClick={() => setSelectedCourse(course)}
+                    className="w-full flex justify-between items-center text-sm font-semibold text-blue-600 dark:text-blue-400 group-hover:text-blue-700 dark:group-hover:text-blue-300"
+                  >
+                    <span>View Details</span>
+                    <ChevronRight className="h-4 w-4 transform group-hover:translate-x-1 transition-transform" />
+                  </button>
+                )}
               </div>
             </div>
           ))}
